@@ -21,18 +21,30 @@ The whole app is one file, `index.html`, with no build step or dependencies.
 
 ## How it works
 
-The app talks to a small API set in the `API` constant at the top of the `<script>`:
+```
+myLUAS (GitHub Pages) ──► myluas-relay (Cloudflare Worker) ──► Luas Forecasting API (TII)
+```
+
+Browsers can't read the official Luas Forecasting API from another website, so the app goes through a small relay: a free Cloudflare Worker whose code is in [`worker/worker.js`](worker/worker.js). It fetches the official XML feed (no API key needed), converts it to JSON and adds the CORS headers browsers need.
+
+The relay address is the `API` constant at the top of the `<script>` in `index.html`. It currently points to `https://myluas-relay.umunna-tobe.workers.dev`.
 
 | Endpoint | Returns |
 | --- | --- |
 | `GET /stops` | `{ stops: [{ id, name, line, lat, lng }] }` |
 | `GET /forecast?stop=ID` | `{ stopName, message, directions: [{ name, trams: [{ destination, due }] }] }` |
 
-A `due` value of `0` or `"Due"` means the tram is arriving now.
+A `due` value of `"Due"` means the tram is arriving now. Stop IDs are the official short codes, for example `RAN` for Ranelagh.
+
+> The app originally used the BDAIB class relay (`luas-class.kluxy.app`), which shut down on 17 Nov 2026.
+
+### Updating the relay
+
+In the Cloudflare dashboard, open **Workers & Pages → myluas-relay → Edit code**, paste in the new `worker/worker.js` and click **Deploy**.
 
 ## Run it
 
-Use the [live app](https://tobeumunna.github.io/luas-practice-project/), or open `index.html` in a modern browser. The API must be online and allow requests from the page's address (CORS). The **Nearest** button also needs location permission, and browsers only allow location on `https://` pages or `localhost`.
+Use the [live app](https://tobeumunna.github.io/luas-practice-project/), or open `index.html` in a modern browser. The relay must be online. The **Nearest** button also needs location permission, and browsers only allow location on `https://` pages or `localhost`.
 
 ## Credits
 
