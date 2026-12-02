@@ -1,5 +1,7 @@
 # 🚋 myLUAS
 
+**🔗 [Open the live app](https://tobeumunna.github.io/luas-practice-project/)**
+
 Live departure times for Dublin's **Luas** trams. Pick your stop (or let the app find the nearest one) and see the next trams in both directions, updated every 20 seconds.
 
 The whole app is one file, `index.html`, with no build step or dependencies.
@@ -30,7 +32,7 @@ A `due` value of `0` or `"Due"` means the tram is arriving now.
 
 ## Run it
 
-Open `index.html` in a modern browser. The API must be online and allow requests from the page's address (CORS). The **Nearest** button also needs location permission, and browsers only allow location on `https://` pages or `localhost`.
+Use the [live app](https://tobeumunna.github.io/luas-practice-project/), or open `index.html` in a modern browser. The API must be online and allow requests from the page's address (CORS). The **Nearest** button also needs location permission, and browsers only allow location on `https://` pages or `localhost`.
 
 ## Credits
 
