@@ -4,7 +4,15 @@
 
 Live departure times for Dublin's **Luas** trams. Pick your stop (or let the app find the nearest one) and see the next trams in both directions, updated every 20 seconds.
 
-The whole app is one file, `index.html`, with no build step or dependencies.
+The whole app is one file, `index.html`, with no build step or dependencies. Live times come through a small relay of our own, a free Cloudflare Worker (see [How it works](#how-it-works)).
+
+## Project files
+
+| File | What it is |
+| --- | --- |
+| `index.html` | The app: HTML, CSS and JavaScript in one file, served by GitHub Pages |
+| `worker/worker.js` | The relay that runs on Cloudflare Workers and fetches the official Luas data |
+| `README.md` | This file |
 
 ## Features
 
@@ -34,9 +42,9 @@ The relay address is the `API` constant at the top of the `<script>` in `index.h
 | `GET /stops` | `{ stops: [{ id, name, line, lat, lng }] }` |
 | `GET /forecast?stop=ID` | `{ stopName, message, directions: [{ name, trams: [{ destination, due }] }] }` |
 
-A `due` value of `"Due"` means the tram is arriving now. Stop IDs are the official short codes, for example `RAN` for Ranelagh.
+A `due` value of `"Due"` means the tram is arriving now. Stop IDs are the official short codes, for example `RAN` for Ranelagh. Try it: [`/forecast?stop=RAN`](https://myluas-relay.umunna-tobe.workers.dev/forecast?stop=RAN).
 
-> The app originally used the BDAIB class relay (`luas-class.kluxy.app`), which shut down on 17 Nov 2026.
+**Caching and limits:** the stop list is cached for an hour and tram times for 10 seconds, so the app stays fast and the official API isn't overloaded. The relay runs on Cloudflare's free plan, which allows 100,000 requests a day, far more than this app needs.
 
 ### Updating the relay
 
@@ -45,6 +53,18 @@ In the Cloudflare dashboard, open **Workers & Pages → myluas-relay → Edit co
 ## Run it
 
 Use the [live app](https://tobeumunna.github.io/luas-practice-project/), or open `index.html` in a modern browser. The relay must be online. The **Nearest** button also needs location permission, and browsers only allow location on `https://` pages or `localhost`.
+
+## Troubleshooting
+
+| What you see | What it means |
+| --- | --- |
+| **Offline** pill and "Couldn't load the stop list" | The relay can't be reached. Open the [relay address](https://myluas-relay.umunna-tobe.workers.dev/) to check it's up, and check the Worker in the Cloudflare dashboard. |
+| An error that mentions `upstream_error` | The relay is up, but the official Luas API didn't respond. This is usually temporary, so try again in a minute. |
+| "Couldn't find your location" | Location permission was denied or isn't available. Pick your stop from the list instead. |
+
+## Changelog
+
+- **2 Dec 2026:** The BDAIB class relay (`luas-class.kluxy.app`) shut down on 17 Nov 2026, so the app stopped loading times (`HTTP 410: ended`). It now uses its own Cloudflare Worker relay, `myluas-relay`. Nothing else in the app changed.
 
 ## Credits
 
