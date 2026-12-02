@@ -1,0 +1,37 @@
+# 🚋 myLUAS
+
+Live departure times for Dublin's **Luas** trams. Pick your stop (or let the app find the nearest one) and see the next trams in both directions, updated every 20 seconds.
+
+The whole app is one file, `index.html`, with no build step or dependencies.
+
+## Features
+
+- **My Stop:** choose any Red Line or Green Line stop from the list. Your choice is remembered on the device, so the app opens straight to it next time.
+- **Nearest stop:** uses your location to pick the closest stop.
+- **Next tram at a glance:** a countdown ring shows minutes until the soonest tram, with its destination and direction. It flashes **Due** when a tram is arriving.
+- **Both directions:** the next three trams each way, with a progress bar showing how close each one is.
+- **Auto-refresh:** fetches new times every 20 seconds, with a countdown ring on the refresh button, and refreshes right away when you return to the tab.
+- **Service messages** from the operator are shown when there are any.
+- **Line colours:** the accent colour switches to Red Line red or Green Line green to match your stop.
+- **Light and dark themes:** "Dublin by day" and "Dublin by night". The app follows your system setting and remembers your choice.
+- **Original scene:** an animated SVG of Dublin with the skyline, a needle spire, Georgian terraces with coloured doors, the Liffey and a Luas crossing a bridge.
+- Clear error messages with a **Try again** button. The layout is responsive and respects *reduced motion*.
+
+## How it works
+
+The app talks to a small API set in the `API` constant at the top of the `<script>`:
+
+| Endpoint | Returns |
+| --- | --- |
+| `GET /stops` | `{ stops: [{ id, name, line, lat, lng }] }` |
+| `GET /forecast?stop=ID` | `{ stopName, message, directions: [{ name, trams: [{ destination, due }] }] }` |
+
+A `due` value of `0` or `"Due"` means the tram is arriving now.
+
+## Run it
+
+Open `index.html` in a modern browser. The API must be online and allow requests from the page's address (CORS). The **Nearest** button also needs location permission, and browsers only allow location on `https://` pages or `localhost`.
+
+## Credits
+
+Data from Transport Infrastructure Ireland. Built by Tobe Umunna for BDAIB.
